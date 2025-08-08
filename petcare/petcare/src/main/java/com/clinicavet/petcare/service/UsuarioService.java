@@ -18,12 +18,10 @@ public class UsuarioService {
     }
 
     public Usuario salvar(Usuario usuario) {
-        // Verificar se email já existe
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("Email já está em uso");
         }
         
-        // Aqui você pode adicionar criptografia da senha
         // usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
         
         return usuarioRepository.save(usuario);
@@ -59,7 +57,6 @@ public class UsuarioService {
         Usuario existente = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
         
-        // Verificar se o novo email já existe (se foi alterado)
         if (!existente.getEmail().equals(usuario.getEmail()) && 
             usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("Email já está em uso");
@@ -70,7 +67,6 @@ public class UsuarioService {
         existente.setTipo(usuario.getTipo());
         existente.setVeterinario(usuario.getVeterinario());
         
-        // Só atualizar senha se foi fornecida
         if (usuario.getSenha() != null && !usuario.getSenha().isEmpty()) {
             existente.setSenha(usuario.getSenha());
         }

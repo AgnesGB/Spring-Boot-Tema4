@@ -1,3 +1,6 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.errors.incompleteClasspath.severity": "warning",
+    "java.completion.nullAnalysis.enabled": true,
+    "java.completion.nullAnalysis.showSetting": true,
 }

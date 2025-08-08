@@ -12,7 +12,6 @@ public class Veterinario {
     private String nome;
     private String especialidade;
 
-    // Relacionamento com Usuario
     @OneToOne(mappedBy = "veterinario")
     private Usuario usuario;
 
@@ -47,7 +46,6 @@ public class Veterinario {
         this.especialidade = especialidade;
     }
 
-    // Getters e Setters para o relacionamento com Usuario
     public Usuario getUsuario() { 
         return usuario; 
     }

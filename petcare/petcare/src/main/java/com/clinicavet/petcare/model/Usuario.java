@@ -34,7 +34,6 @@ public class Usuario {
     @JoinColumn(name = "veterinario_id")
     private Veterinario veterinario;
 
-    // Construtores
     public Usuario() {
         this.dataCriacao = LocalDateTime.now();
     }
@@ -47,7 +46,6 @@ public class Usuario {
         this.tipo = tipo;
     }
 
-    // Getters e Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

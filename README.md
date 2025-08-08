@@ -1,8 +1,8 @@
-# Tutorial: Sistema de Usuários para Clínica Veterinária
+# Tutorial: Sistema de usuários para o PetCare
 
 Este tutorial mostra como implementar um sistema completo de usuários para a clínica veterinária, permitindo que veterinários tenham acesso completo ao sistema.
 
-## 📁 Estrutura de Arquivos
+## 📁 Estrutura de arquivos
 
 ```
 src/main/java/com/clinicavet/petcare/
@@ -20,7 +20,7 @@ src/main/java/com/clinicavet/petcare/
 
 ## 🚀 Passo a Passo
 
-### 1. Criar o Enum TipoUsuario
+### 1. Criar o Enum `TipoUsuario`
 
 **Arquivo:** `src/main/java/com/clinicavet/petcare/model/TipoUsuario.java`
 
@@ -30,7 +30,7 @@ package com.clinicavet.petcare.model;
 public enum TipoUsuario {
     VETERINARIO("Veterinário"),
     ADMIN("Administrador"),
-    RECEPCIONISTA("Recepcionista");
+    CLIENTE("Cliente");
 
     private final String descricao;
 
@@ -44,7 +44,7 @@ public enum TipoUsuario {
 }
 ```
 
-### 2. Verificar a Entidade Usuario
+### 2. Verificar a entidade `Usuario`
 
 A entidade `Usuario.java` já está criada corretamente. Ela contém:
 - ID, email, senha, nome
@@ -52,7 +52,7 @@ A entidade `Usuario.java` já está criada corretamente. Ela contém:
 - Data de criação e status ativo
 - Relacionamento com Veterinario
 
-### 3. Atualizar a Entidade Veterinario
+### 3. Atualizar a entidade `Veterinario`
 
 A entidade `Veterinario.java` já foi atualizada com o relacionamento `@OneToOne(mappedBy = "veterinario")`.
 
@@ -108,7 +108,7 @@ public class UsuarioService {
     }
 
     public Usuario salvar(Usuario usuario) {
-        // Verificar se email já existe
+        // Verifica se email já existe
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("Email já está em uso");
         }
@@ -278,9 +278,9 @@ public class UsuarioController {
 }
 ```
 
-## 🧪 Como Testar
+## 🧪 Como testar
 
-### 1. Criar um Usuário Veterinário
+### 1. Criar um usuário veterinário
 
 **POST** `http://localhost:8080/api/usuarios`
 
@@ -296,7 +296,7 @@ public class UsuarioController {
 }
 ```
 
-### 2. Fazer Login
+### 2. Fazer login
 
 **POST** `http://localhost:8080/api/usuarios/login`
 
@@ -307,19 +307,19 @@ public class UsuarioController {
 }
 ```
 
-### 3. Listar Todos os Usuários
+### 3. Listar todos os usuários
 
 **GET** `http://localhost:8080/api/usuarios`
 
-### 4. Listar Apenas Veterinários
+### 4. Listar apenas os veterinários
 
 **GET** `http://localhost:8080/api/usuarios/tipo/VETERINARIO`
 
-### 5. Buscar Usuário por ID
+### 5. Buscar um usuário por ID
 
 **GET** `http://localhost:8080/api/usuarios/1`
 
-### 6. Atualizar Usuário
+### 6. Atualizar um usuário
 
 **PUT** `http://localhost:8080/api/usuarios/1`
 
@@ -331,13 +331,13 @@ public class UsuarioController {
 }
 ```
 
-### 7. Desativar Usuário
+### 7. Desativar um usuário
 
 **PUT** `http://localhost:8080/api/usuarios/1/desativar`
 
-## 📋 Funcionalidades Implementadas
+## 📋 Funcionalidades implementadas
 
-- ✅ **Cadastro de usuários** com diferentes tipos (Veterinário, Admin, Recepcionista)
+- ✅ **Cadastro de usuários** com diferentes tipos (Veterinário, Admin, Cliente)
 - ✅ **Sistema de login** simples
 - ✅ **Relacionamento** entre usuário e veterinário
 - ✅ **Validação** de email único
@@ -345,16 +345,6 @@ public class UsuarioController {
 - ✅ **CRUD completo** (Create, Read, Update, Delete)
 - ✅ **Filtros** por tipo de usuário e status
 - ✅ **API RESTful** com endpoints organizados
-
-## 🔐 Melhorias de Segurança (Opcional)
-
-Para implementar em produção, considere adicionar:
-
-1. **Criptografia de senha** com BCrypt
-2. **JWT Tokens** para autenticação
-3. **Autorização** baseada em roles
-4. **Validação** de dados de entrada
-5. **Rate limiting** para login
 
 ## 🗄️ Banco de Dados
 
@@ -364,11 +354,7 @@ O sistema criará automaticamente as seguintes tabelas:
 
 ## ⚡ Executar o Projeto
 
-1. Certifique-se que o banco H2 está configurado
+1. Certifique-se que o banco PostgreSQL está configurado
 2. Execute `mvn spring-boot:run`
-3. Acesse `http://localhost:8080/h2-console` para ver o banco
+3. Acesse a aplicação pgAdmin 4, com as credenciais corretas, para ver o seu banco
 4. Use Postman ou similar para testar as APIs
-
----
-
-**Pronto!** Agora você tem um sistema completo de usuários onde veterinários podem ter
